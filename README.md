@@ -1,58 +1,119 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# OtoFix — Sistem Manajemen Operasional & Layanan Bengkel Sepeda Motor
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**OtoFix** adalah aplikasi web berbasis **Laravel 11** yang dirancang untuk mendigitalisasi operasional bengkel sepeda motor dan menggantikan pencatatan nota kertas manual. Aplikasi ini memusatkan pengelolaan data pelanggan, penugasan mekanik, katalog jenis layanan, transaksi tiket servis berkode unik, hingga pemantauan kinerja bengkel secara *real-time* melalui Dashboard.
 
-## About Laravel
+Proyek ini dikembangkan untuk memenuhi **Tugas Besar Pengganti UTS** pada mata kuliah **Penerapan Teknologi Internet** — Teknik Informatika, Universitas Komputer Indonesia (UNIKOM).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+* **Dosen Pengampu:** Donny Reza, M.Kom
+* **Repository:** [github.com/ahmad-mulyana/otofix](https://github.com/ahmad-mulyana/otofix)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tim Pengembang
 
-## Learning Laravel
+| Nama | NIM |
+| :--- | :--- |
+| **M Nauval Izul Haq Gunaepi** | 10124001 |
+| **Ahmad Mulyana** | 10124029 |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Fitur Utama
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 1. Autentikasi & Otorisasi Berbasis Peran (Role)
+* Login & Registrasi dengan enkripsi password Bcrypt, dukungan *Remember Me*, proteksi `@csrf`, dan middleware `auth`.
+* **Admin:** Akses penuh ke seluruh fitur termasuk pengelolaan data master **Mekanik** dan **Jenis Layanan**.
+* **Kasir:** Fokus pada operasional harian (**Dashboard**, **Data Pelanggan**, dan **Tiket Servis**). Akses langsung ke route khusus Admin akan ditolak dengan **403 Forbidden**.
 
-## Agentic Development
+### 2. Manajemen Data Master (CRUD + Modal Bootstrap)
+* **Data Pelanggan (`customers`):** Pencatatan nama, nomor HP/WA unik, alamat, serta pencarian cepat.
+* **Data Mekanik (`mechanics` — Khusus Admin):** Pengelolaan nama mekanik, lokasi `pit`, jabatan (`position`), bidang spesialisasi (`Mesin`, `Kelistrikan`, `CVT`, `Umum`), nomor kontak, dan status aktif/nonaktif.
+* **Jenis Layanan (`service_types` — Khusus Admin):** Katalog paket servis lengkap dengan tarif jasa dasar (`base_price`) dan estimasi durasi pengerjaan.
+* **Delete Protection:** Data master yang sudah terikat pada riwayat transaksi servis dilindungi oleh constraint `restrictOnDelete()` dan pengecekan relasi di Controller agar tidak memicu error database.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 3. Transaksi Tiket Servis (`service_orders`)
+* **Generator Kode Tiket Otomatis:** Membuat kode unik berurutan per tanggal dengan format `OTF-YYYYMMDD-001`.
+* **Kalkulasi Biaya Otomatis:** Menjumlahkan `base_price` + `additional_cost` secara otomatis di server (dilengkapi *live preview* JavaScript pada modal form).
+* **Pelacakan Status Pengerjaan:** Memantau progres motor secara bertahap (`antri`, `dikerjakan`, `selesai`, `diambil`).
+* **Filter & Pencarian:** Pencarian berdasarkan kode tiket, nomor polisi (`plate_number`), nama pelanggan, serta filter status pengerjaan.
 
+### 4. Dashboard Operasional Real-Time
+* Menampilkan ringkasan jumlah unit berstatus **Antri**, **Dikerjakan**, **Selesai**, akumulasi **Total Pendapatan**, serta tabel antrean servis terbaru.
+
+---
+
+## Teknologi yang Digunakan
+
+* **Backend:** PHP 8.2+, Laravel 11
+* **Frontend:** Blade Templates, Bootstrap 5 (`laravel/ui`), Bootstrap Icons, Vite
+* **Database:** MySQL (Engine InnoDB, nama database `db_otofix`)
+
+---
+
+## Struktur Database (`db_otofix`)
+
+Aplikasi terdiri dari 5 tabel utama dengan relasi **1:N** menuju tabel transaksi `service_orders`:
+1. `users` — Akun petugas (`admin` dan `kasir`)
+2. `customers` — Data pemilik kendaraan
+3. `mechanics` — Data mekanik, pit, jabatan, spesialisasi, dan status aktif
+4. `service_types` — Katalog layanan dan tarif dasar
+5. `service_orders` — Transaksi tiket servis pusat
+
+---
+
+## Panduan Instalasi Lokal
+
+Pastikan **PHP (>= 8.2)**, **Composer**, **Node.js & NPM**, serta **MySQL** (Laragon / DBngin / XAMPP) sudah terpasang.
+
+### 1. Clone Repository
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/ahmad-mulyana/otofix.git
+cd otofix
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install Dependensi PHP & Frontend
+```bash
+composer install
+npm install
+npm run build
+```
 
-## Contributing
+### 3. Konfigurasi Environment (`.env`)
+Salin file `.env.example` menjadi `.env`, lalu buat *application key*:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+Buat database kosong bernama **`db_otofix`** di MySQL, lalu sesuaikan konfigurasi database di file `.env`:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_otofix
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Jalankan Migration & Database Seeder
+```bash
+php artisan migrate:fresh --seed
+```
 
-## Code of Conduct
+### 5. Jalankan Aplikasi
+* **Menggunakan Laravel Herd / Laragon:** Akses langsung melalui `http://otofix.test` (pastikan `APP_URL=http://otofix.test` di `.env`).
+* **Menggunakan Artisan Serve:** Ubah `APP_URL=http://127.0.0.1:8000` di `.env`, lalu jalankan:
+  ```bash
+  php artisan serve
+  ```
+  Buka `http://127.0.0.1:8000` di browser.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Akun Demo (Hasil Seeder)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Gunakan akun berikut untuk menguji perbedaan hak akses **Admin** dan **Kasir**:
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@otofix.id` | `password` |
+| **Kasir** | `kasir@otofix.id` | `password` |
