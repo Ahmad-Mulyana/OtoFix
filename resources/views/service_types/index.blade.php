@@ -4,10 +4,6 @@
 @section('breadcrumb', 'Jenis Layanan')
 
 @section('content')
-@php
-    $formKind = old('_form'); // 'create' | 'edit'
-@endphp
-
 {{-- ===== Judul (Kotak Sendiri) ===== --}}
 <div class="card border-0 shadow-sm rounded-4 mb-3">
     <div class="card-body p-3 d-flex align-items-center gap-3">
@@ -91,18 +87,12 @@
                                 </span>
                             </td>
                             <td class="text-end text-nowrap">
-                                <button type="button" class="btn btn-sm btn-edit" style="background:#E0E7FF;color:#1E3A8A;" title="Edit"
-                                    data-bs-toggle="modal" data-bs-target="#editServiceModal"
-                                    data-id="{{ $service->id }}"
-                                    data-name="{{ $service->name }}"
-                                    data-base-price="{{ $service->base_price }}"
-                                    data-estimated-minutes="{{ $service->estimated_minutes }}">
+                                <button type="button" class="btn btn-sm" style="background:#E0E7FF;color:#1E3A8A;" title="Edit"
+                                    data-bs-toggle="modal" data-bs-target="#editServiceModal{{ $service->id }}">
                                     <i class="bi bi-pencil-square"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm btn-hapus" style="background:#FEE2E2;color:#B91C1C;" title="Hapus"
-                                    data-bs-toggle="modal" data-bs-target="#deleteServiceModal"
-                                    data-id="{{ $service->id }}"
-                                    data-name="{{ $service->name }}">
+                                <button type="button" class="btn btn-sm" style="background:#FEE2E2;color:#B91C1C;" title="Hapus"
+                                    data-bs-toggle="modal" data-bs-target="#deleteServiceModal{{ $service->id }}">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </td>
@@ -135,33 +125,32 @@
 </div>
 
 {{-- ===== Modal Tambah Layanan ===== --}}
-<div class="modal fade" id="addServiceTypeModal" tabindex="-1" aria-labelledby="addServiceLabel" aria-hidden="true">
+<div class="modal fade" id="addServiceTypeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <form action="{{ route('service-types.store') }}" method="POST" class="modal-content border-0 rounded-4 shadow">
             @csrf
-            <input type="hidden" name="_form" value="create">
             <div class="modal-header border-0 px-4 pt-4">
                 <div class="d-flex align-items-center gap-2">
                     <span class="rounded-3 d-flex align-items-center justify-content-center text-white" style="width:40px;height:40px;background:#1E3A8A;">
                         <i class="bi bi-gear fs-5"></i>
                     </span>
-                    <h5 class="modal-title fw-bold" id="addServiceLabel">Tambah Jenis Layanan</h5>
+                    <h5 class="modal-title fw-bold">Tambah Jenis Layanan</h5>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body px-4">
                 <div class="mb-3">
                     <label class="form-label fw-semibold small">Nama Paket Servis <span class="text-danger">*</span></label>
-                    <input type="text" name="name" value="{{ $formKind === 'create' ? old('name') : '' }}" class="form-control" placeholder="Contoh: Servis Ringan" required>
+                    <input type="text" name="name" value="{{ old('name') }}" class="form-control" placeholder="Contoh: Servis Ringan" required>
                 </div>
                 <div class="row g-3">
                     <div class="col-sm-6">
                         <label class="form-label fw-semibold small">Tarif Dasar (Rp) <span class="text-danger">*</span></label>
-                        <input type="number" name="base_price" min="0" value="{{ $formKind === 'create' ? old('base_price') : '' }}" class="form-control" placeholder="65000" required>
+                        <input type="number" name="base_price" min="0" value="{{ old('base_price') }}" class="form-control" placeholder="65000" required>
                     </div>
                     <div class="col-sm-6">
                         <label class="form-label fw-semibold small">Estimasi Durasi (Menit) <span class="text-danger">*</span></label>
-                        <input type="number" name="estimated_minutes" min="5" value="{{ $formKind === 'create' ? old('estimated_minutes', 30) : 30 }}" class="form-control" required>
+                        <input type="number" name="estimated_minutes" min="5" value="{{ old('estimated_minutes', 30) }}" class="form-control" required>
                     </div>
                 </div>
             </div>
@@ -173,71 +162,72 @@
     </div>
 </div>
 
-{{-- ===== Modal Edit Layanan (Dinamis) ===== --}}
-<div class="modal fade" id="editServiceModal" tabindex="-1" aria-labelledby="editServiceLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <form action="{{ url('service-types') }}" method="POST" id="formEditService" class="modal-content border-0 rounded-4 shadow">
-            @csrf
-            @method('PUT')
-            <input type="hidden" name="_form" value="edit">
-            <input type="hidden" name="_edit_id" id="edit-id" value="{{ $formKind === 'edit' ? old('_edit_id') : '' }}">
-            <div class="modal-header border-0 px-4 pt-4">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="rounded-3 d-flex align-items-center justify-content-center text-white" style="width:40px;height:40px;background:#1E3A8A;">
-                        <i class="bi bi-pencil-square fs-5"></i>
-                    </span>
-                    <h5 class="modal-title fw-bold" id="editServiceLabel">Edit Jenis Layanan</h5>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-            </div>
-            <div class="modal-body px-4">
-                <div class="mb-3">
-                    <label class="form-label fw-semibold small">Nama Paket Servis <span class="text-danger">*</span></label>
-                    <input type="text" name="name" id="edit-name" value="{{ $formKind === 'edit' ? old('name') : '' }}" class="form-control" required>
-                </div>
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <label class="form-label fw-semibold small">Tarif Dasar (Rp) <span class="text-danger">*</span></label>
-                        <input type="number" name="base_price" id="edit-base-price" min="0" value="{{ $formKind === 'edit' ? old('base_price') : '' }}" class="form-control" required>
+{{-- ===== Modal Edit & Konfirmasi Hapus per Baris (Tanpa Ketergantungan JS) ===== --}}
+@foreach($serviceTypes as $service)
+    {{-- Modal Edit --}}
+    <div class="modal fade" id="editServiceModal{{ $service->id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form action="{{ route('service-types.update', $service->id) }}" method="POST" class="modal-content border-0 rounded-4 shadow">
+                @csrf
+                @method('PUT')
+                <div class="modal-header border-0 px-4 pt-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="rounded-3 d-flex align-items-center justify-content-center text-white" style="width:40px;height:40px;background:#1E3A8A;">
+                            <i class="bi bi-pencil-square fs-5"></i>
+                        </span>
+                        <h5 class="modal-title fw-bold">Edit Jenis Layanan</h5>
                     </div>
-                    <div class="col-sm-6">
-                        <label class="form-label fw-semibold small">Estimasi Durasi (Menit) <span class="text-danger">*</span></label>
-                        <input type="number" name="estimated_minutes" id="edit-estimated-minutes" min="5" value="{{ $formKind === 'edit' ? old('estimated_minutes') : '' }}" class="form-control" required>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer border-0 px-4 pb-4">
-                <button type="button" class="btn fw-semibold" style="background:#E0E7FF;color:#1E3A8A;" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" class="btn text-white fw-semibold px-4" style="background-color:#1E3A8A;"><i class="bi bi-save me-1"></i>Simpan Perubahan</button>
-            </div>
-        </form>
-    </div>
-</div>
-
-{{-- ===== Modal Konfirmasi Hapus ===== --}}
-<div class="modal fade" id="deleteServiceModal" tabindex="-1" aria-labelledby="deleteServiceLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width:440px;">
-        <form action="{{ url('service-types') }}" method="POST" id="formDeleteService" class="modal-content border-0 rounded-4 shadow">
-            @csrf
-            @method('DELETE')
-            <div class="modal-body p-4">
-                <div class="d-flex justify-content-between align-items-start mb-3">
-                    <span class="rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;background:#FEE2E2;color:#B91C1C;">
-                        <i class="bi bi-exclamation-triangle fs-4"></i>
-                    </span>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
-                <h5 class="fw-bold" id="deleteServiceLabel">Hapus Jenis Layanan?</h5>
-                <p class="text-muted small mb-0">
-                    Apakah Anda yakin ingin menghapus paket layanan <strong id="hapus-name" class="text-dark"></strong>? Tindakan ini tidak dapat dibatalkan.
-                </p>
-                <hr class="my-3">
-                <div class="d-flex justify-content-end gap-2">
-                    <button type="button" class="btn btn-link text-secondary text-decoration-none" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn text-white fw-semibold px-3" style="background-color:#B91C1C;"><i class="bi bi-trash me-1"></i>Ya, Hapus</button>
+                <div class="modal-body px-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Nama Paket Servis <span class="text-danger">*</span></label>
+                        <input type="text" name="name" value="{{ $service->name }}" class="form-control" required>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label fw-semibold small">Tarif Dasar (Rp) <span class="text-danger">*</span></label>
+                            <input type="number" name="base_price" min="0" value="{{ $service->base_price }}" class="form-control" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label fw-semibold small">Estimasi Durasi (Menit) <span class="text-danger">*</span></label>
+                            <input type="number" name="estimated_minutes" min="5" value="{{ $service->estimated_minutes }}" class="form-control" required>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </form>
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn fw-semibold" style="background:#E0E7FF;color:#1E3A8A;" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn text-white fw-semibold px-4" style="background-color:#1E3A8A;"><i class="bi bi-save me-1"></i>Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
+
+    {{-- Modal Konfirmasi Hapus --}}
+    <div class="modal fade" id="deleteServiceModal{{ $service->id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width:440px;">
+            <form action="{{ route('service-types.destroy', $service->id) }}" method="POST" class="modal-content border-0 rounded-4 shadow">
+                @csrf
+                @method('DELETE')
+                <div class="modal-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;background:#FEE2E2;color:#B91C1C;">
+                            <i class="bi bi-exclamation-triangle fs-4"></i>
+                        </span>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <h5 class="fw-bold">Hapus Jenis Layanan?</h5>
+                    <p class="text-muted small mb-0">
+                        Apakah Anda yakin ingin menghapus paket layanan <strong class="text-dark">{{ $service->name }}</strong>? Tindakan ini tidak dapat dibatalkan.
+                    </p>
+                    <hr class="my-3">
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-link text-secondary text-decoration-none" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn text-white fw-semibold px-3" style="background-color:#B91C1C;"><i class="bi bi-trash me-1"></i>Ya, Hapus</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+@endforeach
 @endsection
