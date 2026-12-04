@@ -28,16 +28,16 @@
     {{-- ===== Filter bar ===== --}}
     <div class="card-body p-4 pb-2">
         <form method="GET" action="{{ route('service-orders.index') }}" class="row g-2 align-items-center">
-            <div class="col-12 col-lg-5">
+            <div class="col-12 col-lg-2">
                 <div class="input-group">
                     <span class="input-group-text bg-light border-0"><i class="bi bi-search"></i></span>
-                    <input type="text" name="search" value="{{ request('search') }}" class="form-control bg-light border-0" placeholder="Cari No. Polisi, Kode Tiket, atau Nama Pelanggan...">
+                    <input type="text" name="search" value="{{ request('search') }}" class="form-control bg-light border-1" placeholder="Cari No. Polisi, Kode Tiket, atau Nama Pelanggan...">
                 </div>
             </div>
-            <div class="col-6 col-lg-3">
+            <div class="col-6 col-lg-2">
                 <div class="input-group">
                     <span class="input-group-text bg-light border-0"><i class="bi bi-sliders"></i></span>
-                    <select name="status" class="form-select bg-light border-0" onchange="this.form.submit()">
+                    <select name="status" class="form-select bg-light border-1" onchange="this.form.submit()">
                         <option value="">Semua Status</option>
                         @foreach($statuses as $st)
                             <option value="{{ $st }}" @selected(request('status') === $st)>{{ ucfirst($st) }}</option>
@@ -45,7 +45,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-6 col-lg-4 d-flex gap-2 justify-content-lg-end">
+            <div class="col-6 col-lg-8 d-flex gap-2 justify-content-lg-end">
                 <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search me-1"></i>Cari</button>
                 @if($isFiltering)
                     <a href="{{ route('service-orders.index') }}" class="btn btn-outline-secondary"><i class="bi bi-x-circle me-1"></i>Reset</a>
