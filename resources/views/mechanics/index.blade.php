@@ -17,36 +17,55 @@
 
 <div class="card border-0 shadow-sm rounded-4">
     {{-- ===== Header ===== --}}
-    <div class="card-body p-4 pb-2">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-            <div>
-                <h4 class="fw-bold mb-0" style="color:#1E3A8A;">Daftar Mekanik Bengkel</h4>
-                <small class="text-muted">Kelola mekanik tugas dan spesialisasi teknis</small>
-            </div>
-            <button type="button" class="btn text-white fw-semibold px-3" style="background-color:#1E3A8A;" data-bs-toggle="modal" data-bs-target="#modalTambah">
-                <i class="bi bi-person-plus me-1"></i>+ Tambah Mekanik
-            </button>
+    {{-- ===== Judul (Kotak Sendiri) ===== --}}
+<div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card-body p-3 d-flex align-items-center gap-3">
+        <span class="rounded-3 d-flex align-items-center justify-content-center" style="width:40px;height:40px;background:#E0E7FF;color:#1E3A8A;">
+            <i class="bi bi-person-gear fs-5"></i>
+        </span>
+        <div>
+            <h4 class="fw-bold mb-0" style="color:#1E3A8A;">Daftar Mekanik Bengkel</h4>
+            <small class="text-muted">Kelola mekanik tugas dan spesialisasi teknis</small>
         </div>
+    </div>
+</div>
 
-        <form method="GET" action="{{ route('mechanics.index') }}" class="row g-2 mt-3">
-            <div class="col-12 col-md-6 col-lg-5">
-                <div class="input-group">
-                    <span class="input-group-text bg-light border-0"><i class="bi bi-search"></i></span>
-                    <input type="text" name="search" value="{{ request('search') }}" class="form-control bg-light border-0" placeholder="Cari nama / pit / jabatan / spesialisasi...">
-                </div>
+{{-- ===== Card Utama (Filter + Tabel) ===== --}}
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4 pb-2">
+        <form method="GET" action="{{ route('mechanics.index') }}" class="d-flex flex-wrap align-items-center gap-2">
+            <div class="input-group" style="max-width: 260px;">
+                <span class="input-group-text bg-transparent border-0 ps-0 text-muted">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text" name="search" value="{{ request('search') }}"
+                    class="form-control rounded-3"
+                    placeholder="Cari nama, pit, spesialisasi...">
             </div>
-            <div class="col-6 col-md-3 col-lg-2">
-                <select name="is_active" class="form-select bg-light border-0" onchange="this.form.submit()">
+
+            <div class="input-group" style="max-width: 210px;">
+                <span class="input-group-text bg-transparent border-0 text-muted">
+                    <i class="bi bi-sliders"></i>
+                </span>
+                <select name="is_active" class="form-select rounded-3" onchange="this.form.submit()">
                     <option value="">Semua Status</option>
                     <option value="1" @selected(request('is_active') === '1')>Aktif</option>
                     <option value="0" @selected(request('is_active') === '0')>Nonaktif</option>
                 </select>
             </div>
-            <div class="col-6 col-md-3 col-lg-3 d-flex gap-2">
-                <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search me-1"></i>Cari</button>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto">
+                <button type="submit" class="btn btn-outline-primary rounded-3">
+                    <i class="bi bi-search me-1"></i>Cari
+                </button>
                 @if(request()->filled('search') || request()->filled('is_active'))
-                    <a href="{{ route('mechanics.index') }}" class="btn btn-outline-secondary">Reset</a>
+                    <a href="{{ route('mechanics.index') }}" class="btn btn-outline-secondary rounded-3">
+                        <i class="bi bi-x-circle me-1"></i>Reset
+                    </a>
                 @endif
+                <button type="button" class="btn text-white fw-semibold px-3 rounded-3" style="background-color:#1E3A8A;" data-bs-toggle="modal" data-bs-target="#modalTambah">
+                    <i class="bi bi-plus-lg me-1"></i>Tambah Mekanik
+                </button>
             </div>
         </form>
     </div>
