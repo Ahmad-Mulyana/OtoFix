@@ -40,6 +40,10 @@ class ServiceTypeController extends Controller
 
     public function destroy(ServiceType $serviceType)
     {
+        if ($serviceType->serviceOrders()->exists()) {
+            return redirect()->route('service-types.index')->with('error', "Jenis layanan {$serviceType->name} tidak dapat dihapus karena sudah dipakai pada tiket servis.");
+        }
+
         try {
             $serviceType->delete();
             return redirect()->route('service-types.index')->with('success', 'Jenis layanan berhasil dihapus.');

@@ -50,6 +50,10 @@ class CustomerController extends Controller
 
     public function destroy(Customer $customer)
     {
+        if ($customer->serviceOrders()->exists()) {
+            return redirect()->route('customers.index')->with('error', "Pelanggan {$customer->name} tidak dapat dihapus karena memiliki riwayat tiket servis.");
+        }
+
         try {
             $customer->delete();
             return redirect()->route('customers.index')->with('success', 'Data pelanggan berhasil dihapus.');
