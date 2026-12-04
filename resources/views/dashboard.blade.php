@@ -25,7 +25,7 @@
                 </div>
                 <div class="mt-auto pt-4">
                     <div class="fs-2 fw-bold lh-1">{{ number_format($antri) }} <span class="fs-6 fw-semibold">Motor</span></div>
-                    <small class="text-muted"><i class="bi bi-circle-fill me-1" style="font-size:.45rem;color:#F97316;"></i>Menunggu mekanik luang</small>
+                    <small class="text-muted d-block mt-2"><i class="bi bi-circle-fill me-1" style="font-size:.45rem;color:#F97316;"></i>Menunggu mekanik luang</small>
                 </div>
             </div>
         </div>
@@ -40,7 +40,7 @@
                 </div>
                 <div class="mt-auto pt-4">
                     <div class="fs-2 fw-bold lh-1">{{ number_format($dikerjakan) }} <span class="fs-6 fw-semibold">Motor</span></div>
-                    <small class="text-muted"><i class="bi bi-circle-fill me-1" style="font-size:.45rem;color:#1E3A8A;"></i>Dalam proses perbaikan</small>
+                    <small class="text-muted d-block mt-2"><i class="bi bi-circle-fill me-1" style="font-size:.45rem;color:#1E3A8A;"></i>Dalam proses perbaikan</small>
                 </div>
             </div>
         </div>
@@ -55,7 +55,7 @@
                 </div>
                 <div class="mt-auto pt-4">
                     <div class="fs-2 fw-bold lh-1">{{ number_format($selesai) }} <span class="fs-6 fw-semibold">Motor</span></div>
-                    <small class="text-muted"><i class="bi bi-circle-fill me-1" style="font-size:.45rem;color:#15803D;"></i>Siap diambil pemilik</small>
+                    <small class="text-muted d-block mt-2"><i class="bi bi-circle-fill me-1" style="font-size:.45rem;color:#15803D;"></i>Siap diambil pemilik</small>
                 </div>
             </div>
         </div>
@@ -70,7 +70,7 @@
                 </div>
                 <div class="mt-auto pt-4">
                     <div class="fs-2 fw-bold lh-1 text-break">Rp {{ number_format($pendapatan, 0, ',', '.') }}</div>
-                    <small class="text-muted"><i class="bi bi-clock-history me-1"></i>Update hari ini ({{ now()->locale('id')->translatedFormat('d F Y') }})</small>
+                    <small class="text-muted d-block mt-2"><i class="bi bi-clock-history me-1"></i>Update hari ini ({{ now()->locale('id')->translatedFormat('d F Y') }})</small>
                 </div>
             </div>
         </div>
@@ -81,7 +81,7 @@
 <div class="card border-0 shadow-sm rounded-4">
     <div class="card-header bg-white border-0 pt-4 px-4 pb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div>
-            <h5 class="fw-bold mb-0" style="color:#1E3A8A;">Antrean Servis Terbaru <i class="bi bi-arrow-repeat" style="color:#F97316;"></i></h5>
+            <h5 class="fw-bold mb-0" style="color:#1E3A8A;">Antrean Servis Terbaru </h5>
             <small class="text-muted">Monitoring pergerakan motor di pit servis</small>
         </div>
         <a href="{{ route('service-orders.index') }}" class="btn btn-sm text-white fw-semibold px-3" style="background-color:#F97316;">
