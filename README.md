@@ -1,6 +1,6 @@
 # OtoFix — Sistem Manajemen Operasional & Layanan Bengkel Sepeda Motor
 
-**OtoFix** adalah aplikasi web berbasis **Laravel 11** yang dirancang untuk mendigitalisasi operasional bengkel sepeda motor dan menggantikan pencatatan nota kertas manual. Aplikasi ini memusatkan pengelolaan data pelanggan, penugasan mekanik, katalog jenis layanan, transaksi tiket servis berkode unik, hingga pemantauan kinerja bengkel secara *real-time* melalui Dashboard.
+**OtoFix** adalah aplikasi web manajemen operasional bengkel motor yang menggantikan pencatatan nota manual menjadi satu platform terintegrasi untuk mengelola data pelanggan, mekanik, jenis layanan, dan tiket servis. Melalui aplikasi ini, kasir dapat membuat tiket berkode unik, menugaskan mekanik, menghitung total biaya jasa dan suku cadang secara otomatis, serta memantau status pengerjaan (antri, dikerjakan, selesai, diambil). Sistem ini dibangun menggunakan Laravel (MVC), Bootstrap, Eloquent ORM, serta autentikasi berbasis hak akses (admin dan kasir).
 
 Proyek ini dikembangkan untuk memenuhi **Tugas Besar Pengganti UTS** pada mata kuliah **Penerapan Teknologi Internet** — Teknik Informatika, Universitas Komputer Indonesia (UNIKOM).
 
